@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DAV Bad Tölz – Jugendvollversammlung 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --red: #c8001a;
+    --red-dark: #9e0014;
+    --green: #007A3D;
+    --green-dark: #005c2d;
+    --green-light: #1a9452;
+    --mountain: #1a2e1e;
+    --snow: #f6f8f6;
+    --text: #1c2820;
+    --muted: #5e7060;
+    --border: #d8e5da;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--snow);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-logo {
+    height: 38px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+  }
+
+  .header-title {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--mountain);
+    line-height: 1.3;
+  }
+
+  .header-title span {
+    display: block;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── MOUNTAIN ILLUSTRATION ── */
+  .mountain-banner {
+    width: 100%;
+    background: linear-gradient(160deg, #0d2116 0%, #1a4228 40%, #0f2e1c 100%);
+    padding: 36px 20px 28px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mountain-banner::before {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: var(--snow);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .mountain-svg {
+    width: 100%;
+    max-width: 500px;
+    opacity: 0.25;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .banner-badge {
+    background: rgba(200, 0, 26, 0.9);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .banner-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .banner-subtitle {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    font-weight: 300;
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    flex: 1;
+    padding: 28px 16px 48px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* ── EVENT DETAILS ── */
+  .event-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .detail-pill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detail-pill:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .detail-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .detail-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* ── FORM CARD ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+  }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--mountain);
+    margin-bottom: 6px;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+
+  .required-star {
+    color: var(--red);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: #fdfdfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    border-color: var(--green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 122, 61, 0.1);
+    background: white;
+  }
+
+  /* ── CONSENT ── */
+  .consent-block {
+    background: #f2f8f4;
+    border: 1px solid #c2dbc9;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+
+  .consent-block h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .consent-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .consent-row:last-child {
+    margin-bottom: 0;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .consent-text {
+    font-size: 12.5px;
+    color: #44526e;
+    line-height: 1.55;
+  }
+
+  .consent-text a {
+    color: var(--green);
+    text-decoration: underline;
+  }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 122, 61, 0.3);
+  }
+
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* ── SUCCESS ── */
+  #successContainer {
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #00b96b, #008c51);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 16px;
+  }
+
+  .success-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--mountain);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .success-sub {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* ── TICKET ── */
+  .ticket {
+    background: linear-gradient(135deg, #f0f7f2 0%, #e8f4ec 100%);
+    border: 1.5px dashed var(--green-light);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ticket::before {
+    content: '🏔';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 64px;
+    opacity: 0.08;
+    line-height: 1;
+  }
+
+  .ticket-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #b8d9c2;
+  }
+
+  .ticket-logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Fraunces', serif;
+    flex-shrink: 0;
+  }
+
+  .ticket-org {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .ticket-event-name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--mountain);
+  }
+
+  .ticket-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .ticket-row-label {
+    color: var(--muted);
+  }
+
+  .ticket-row-value {
+    font-weight: 500;
+    color: var(--text);
+    text-align: right;
+    max-width: 60%;
+    word-break: break-word;
+  }
+
+  .ticket-id-bar {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed #8ec4a4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ticket-id-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+
+  .ticket-id-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DOWNLOAD BUTTON ── */
+  .download-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .download-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 122, 61, 0.28);
+  }
+
+  .download-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* ── LEGAL INFO ── */
+  .legal-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.6;
+    padding: 0 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .footer-main {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mountain);
+    margin-bottom: 4px;
+  }
+
+  .footer-legal {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-legal a {
+    color: var(--green);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 380px) {
+    .card { padding: 22px 18px; }
+    .event-details { grid-template-columns: 1fr; }
+    .detail-pill:last-child { grid-column: 1; }
+    .ticket-row { flex-direction: column; gap: 2px; }
+    .ticket-row-value { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <img class="header-logo" src="https://www.alpenverein.de/files/dav-logos/davlogo-cl_rgb.jpg" alt="DAV Logo">
+  <div class="header-divider"></div>
+  <div class="header-title">
+    DAV Sektion Bad Tölz
+    <span>Jugend &amp; Familie</span>
+  </div>
+</div>
+
+<!-- MOUNTAIN BANNER -->
+<div class="mountain-banner">
+  <svg class="mountain-svg" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,120 120,20 200,70 280,10 360,60 440,30 500,80 500,120" fill="white"/>
+    <polygon points="200,70 240,30 280,10 320,50 360,60" fill="white" opacity="0.5"/>
+  </svg>
+  <div class="banner-badge">📅 16. April 2026</div>
+  <h1 class="banner-title">Jugend­vollversammlung</h1>
+  <p class="banner-subtitle">DAV Sektion Bad Tölz · Anmeldung</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- EVENT DETAILS -->
+  <div class="event-details">
+    <div class="detail-pill">
+      <span class="detail-icon">📅</span>
+      <div>
+        <div class="detail-label">Datum</div>
+        <div class="detail-value">16.04.2026</div>
+      </div>
+    </div>
+    <div class="detail-pill">
+      <span class="detail-icon">🕖</span>
+      <div>
+        <div class="detail-label">Uhrzeit</div>
+        <div class="detail-value">18:30 Uhr</div>
+      </div>
+    </div>
+    <div class="detail-pill">
+      <span class="detail-icon">📍</span>
+      <div>
+        <div class="detail-label">Ort</div>
+        <div class="detail-value">DAV Sektion Bad Tölz</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="card" id="formContainer">
+    <h2 class="card-title">Jetzt anmelden</h2>
+    <p class="card-sub">Bitte melde dich kurz an, damit wir die Teilnehmerzahl planen können. Die Angaben bleiben intern.</p>
+
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLScRCFKEs3qm5RUYXbhMeXkuYb_TZfQqKXxcMrX0atG4KEjlSQ/formResponse" method="POST" target="hidden_iframe" onsubmit="handleSubmit(event)">
+
+      <div class="field">
+        <label for="firstName">Vorname <span class="required-star">*</span></label>
+        <input type="text" name="entry.1143464012" id="firstName" autocomplete="given-name" required placeholder="z. B. Anna">
+      </div>
+
+      <div class="field">
+        <label for="lastName">Nachname <span class="required-star">*</span></label>
+        <input type="text" name="entry.982378892" id="lastName" autocomplete="family-name" required placeholder="z. B. Müller">
+      </div>
+
+      <div class="field">
+        <label for="email">E-Mail-Adresse <span class="required-star">*</span></label>
+        <input type="email" name="entry.1398511667" id="email" autocomplete="email" required placeholder="deine@email.de" inputmode="email">
+      </div>
+
+      <!-- CONSENT -->
+      <div class="consent-block">
+        <h4>🔒 Datenschutz &amp; Einwilligung</h4>
+
+        <div class="consent-row">
+          <input type="checkbox" id="consent1" required>
+          <label for="consent1" class="consent-text">
+            Ich willige ein, dass die DAV Sektion Bad Tölz meine oben angegebenen Daten (Name, E-Mail) ausschließlich zur Planung und Durchführung der Jugendvollversammlung 2026 verarbeitet und speichert. Die Daten werden nicht an Dritte weitergegeben und nach der Veranstaltung gelöscht.
+          </label>
+        </div>
+
+        <div class="consent-row">
+          <input type="checkbox" id="consent2" required>
+          <label for="consent2" class="consent-text">
+            Ich bin mindestens 16 Jahre alt (oder handle mit Zustimmung meiner Erziehungsberechtigten) und nehme zur Kenntnis, dass meine Daten nach der Veranstaltung vollständig gelöscht werden.
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        ✓ Verbindlich anmelden
+      </button>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="card" id="successContainer">
+    <div class="success-icon">✓</div>
+    <h2 class="success-title">Anmeldung erfolgreich!</h2>
+    <p class="success-sub" id="confirmText"></p>
+
+    <div class="ticket" id="ticket">
+      <div class="ticket-header">
+        <div class="ticket-logo-mark">D</div>
+        <div>
+          <div class="ticket-org">DAV Sektion Bad Tölz</div>
+          <div class="ticket-event-name">Jugendvollversammlung 2026</div>
+        </div>
+      </div>
+
+      <div class="ticket-row">
+        <span class="ticket-row-label">Name</span>
+        <span class="ticket-row-value" id="ticketName"></span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-row-label">E-Mail</span>
+        <span class="ticket-row-value" id="ticketEmail"></span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-row-label">Datum</span>
+        <span class="ticket-row-value">16. April 2026</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-row-label">Uhrzeit</span>
+        <span class="ticket-row-value">18:30 Uhr</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-row-label">Ort</span>
+        <span class="ticket-row-value">DAV Sektion Bad Tölz</span>
+      </div>
+
+      <div class="ticket-id-bar">
+        <span class="ticket-id-label">Ticket-ID</span>
+        <span class="ticket-id-value" id="ticketId"></span>
+      </div>
+    </div>
+
+    <button class="download-btn" onclick="downloadPDF()">
+      ⬇ Ticket als PDF speichern
+    </button>
+
+    <p class="legal-note">
+      Diese Bestätigung dient nur als Orientierung — eine Vorzeigepflicht besteht nicht.<br>
+      Fragen? Kontakt über die DAV-Sektion Bad Tölz.
+    </p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">DAV Sektion Bad Tölz</div>
+  <div class="footer-legal">
+    Verantwortlich für die Datenverarbeitung: DAV Sektion Bad Tölz e.V. (Jugendvorstand)<br>
+    Daten werden gemäß Art. 6 Abs. 1 lit. a DSGVO auf Basis deiner Einwilligung verarbeitet<br>
+    und ausschließlich intern für die Veranstaltungsplanung genutzt. Nach der Veranstaltung werden alle Daten gelöscht.
+  </div>
+</footer>
+
+<script>
+  let ticketData = {};
+
+  function handleSubmit(e) {
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName  = document.getElementById("lastName").value.trim();
+    const email     = document.getElementById("email").value.trim();
+    const ticketID  = "DAV-" + Math.floor(100000 + Math.random() * 900000);
+
+    ticketData = { firstName, lastName, email, ticketID };
+
+    document.getElementById("formContainer").style.display = "none";
+    document.getElementById("successContainer").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    document.getElementById("confirmText").textContent =
+      firstName + " " + lastName + ", wir freuen uns auf dich! Deine Anmeldung ist eingegangen.";
+    document.getElementById("ticketName").textContent  = firstName + " " + lastName;
+    document.getElementById("ticketEmail").textContent = email;
+    document.getElementById("ticketId").textContent    = ticketID;
+  }
+
+  function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const W = 210;
+
+    // ── Header bar (DAV green)
+    doc.setFillColor(0, 122, 61);
+    doc.rect(0, 0, W, 30, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(18);
+    doc.text("DAV Sektion Bad Tolz", 20, 13);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.text("Jugendvollversammlung 2026", 20, 22);
+
+    // ── Dark green accent stripe
+    doc.setFillColor(0, 92, 45);
+    doc.rect(0, 30, W, 4, "F");
+
+    // ── Calculate field layout first so box height is exact
+    const fields = [
+      ["Name",          ticketData.firstName + " " + ticketData.lastName],
+      ["E-Mail",        ticketData.email],
+      ["Veranstaltung", "Jugendvollversammlung 2026"],
+      ["Datum",         "16. April 2026"],
+      ["Uhrzeit",       "18:30 Uhr"],
+      ["Ort",           "DAV Sektion Bad Tolz"],
+    ];
+    const ROW_H = 14;       // slightly tighter rows so Ort fits
+    const BOX_TOP = 42;
+    const TITLE_H = 16;     // space for title + divider
+    const ID_BAR_H = 16;
+    const ID_BAR_GAP = 4;
+    const BOX_H = TITLE_H + (fields.length * ROW_H) + ID_BAR_GAP + ID_BAR_H + 8;
+
+    // ── Ticket box (light green tint)
+    doc.setFillColor(242, 248, 244);
+    doc.roundedRect(15, BOX_TOP, W - 30, BOX_H, 5, 5, "F");
+    doc.setDrawColor(180, 220, 195);
+    doc.setLineWidth(0.4);
+    doc.roundedRect(15, BOX_TOP, W - 30, BOX_H, 5, 5, "D");
+
+    // ── Ticket title
+    doc.setTextColor(0, 122, 61);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.text("TEILNAHMEBESTATIGUNG", 105, BOX_TOP + 10, { align: "center" });
+
+    // ── Divider under title
+    doc.setDrawColor(180, 220, 195);
+    doc.setLineWidth(0.3);
+    doc.line(25, BOX_TOP + 14, W - 25, BOX_TOP + 14);
+
+    // ── Fields
+    let y = BOX_TOP + TITLE_H + 2;
+    fields.forEach(([label, value]) => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 140, 110);
+      doc.text(label.toUpperCase(), 25, y);
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(28, 40, 30);
+      doc.text(value, 25, y + 6);
+
+      y += ROW_H;
+    });
+
+    // ── Ticket-ID bar (green)
+    const barY = BOX_TOP + BOX_H - ID_BAR_H - 3;
+    doc.setFillColor(0, 122, 61);
+    doc.roundedRect(15, barY, W - 30, ID_BAR_H, 3, 3, "F");
+    doc.setTextColor(160, 220, 180);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.text("TICKET-ID", 25, barY + 5.5);
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text(ticketData.ticketID, 25, barY + 12);
+
+    // ── Legal note
+    const legalY = BOX_TOP + BOX_H + 12;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(150, 160, 150);
+    doc.text("Diese Bestatigung dient nur als Orientierung. Vorzeigepflicht besteht nicht.", 105, legalY, { align: "center" });
+    doc.text("Daten werden gem. Art. 6 Abs. 1 lit. a DSGVO verarbeitet und nach der Veranstaltung geloscht.", 105, legalY + 5, { align: "center" });
+
+    // ── Footer (no website)
+    doc.setFillColor(245, 248, 245);
+    doc.rect(0, 275, W, 22, "F");
+    doc.setFontSize(8);
+    doc.setTextColor(100, 120, 100);
+    doc.text("DAV Sektion Bad Tolz e.V. (Jugendvorstand)", 105, 284, { align: "center" });
+    doc.text("Erstellt am " + new Date().toLocaleDateString("de-DE"), 105, 290, { align: "center" });
+
+    doc.save("DAV-Ticket-JVV2026-" + ticketData.ticketID + ".pdf");
+  }
+</script>
+
+</body>
+</html>
